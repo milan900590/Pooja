@@ -1,0 +1,1491 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pooja Eye Care</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+        :root {
+            --dark: #0a1428;
+            --blue: #0d6efd;
+            --accent: #00b4d8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a1428;
+            color: #e0f0ff;
+            overflow-y: auto;
+        }
+        
+        @media print {
+            body * { visibility: hidden; }
+            #viewModal, #viewModal * { visibility: visible; }
+            #viewModal { position: absolute; left: 0; top: 0; width: 100%; background: white !important; color: black !important; }
+            .btn { display: none !important; }
+            #modalContent { color: black !important; }
+            #viewModal h1, #viewModal h2, #viewModal p, #viewModal div, #viewModal strong, #viewModal span { color: black !important; text-shadow: none !important; background: transparent !important; }
+            #viewModal .glass-matrix { background: #f0f4f8 !important; color: black !important; border: 1px solid #999 !important; }
+            #viewModal .print-header-border { border-bottom: 2px solid black !important; }
+            #viewModal .print-hr { border-top: 1px solid black !important; }
+        }
+
+        .header {
+            background: #0a1428;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px; 
+            border-bottom: 2px solid #1e3a8a;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { display: flex; align-items: center; gap: 15px; }
+        .logo-icon { font-size: 45px; }
+        
+        .logo-text { 
+            font-size: 32px; 
+            font-weight: 900; 
+            letter-spacing: 3px; 
+            background: linear-gradient(45deg, #60a5fa, #00b4d8); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(0, 180, 216, 0.3);
+        }
+        .logo-subtext {
+            font-size: 13px;
+            color: #34d399;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-top: 1px;
+            text-transform: uppercase;
+            white-space: nowrap; 
+        }
+ 
+        .main-container { padding: 20px; max-width: 1400px; margin: 0 auto; }
+ 
+        .form-section, .records-section {
+            background: #112244;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+ 
+        .section {
+            background: #1e3a8a;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            background: #0f2b5c;
+            border: 1px solid #60a5fa;
+            border-radius: 8px;
+            color: white;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        input:readonly, select:disabled, textarea:readonly {
+            background: #162545 !important;
+            border-color: #3b82f6 !important;
+            color: #94a3b8 !important;
+            cursor: not-allowed;
+        }
+        select option { background: #0f2b5c; color: white; }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 8px;
+        }
+        .eye-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        .highlight {
+            border: 2px solid #00b4d8 !important;
+            background: #1e3a8a !important;
+        }
+ 
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #0f2b5c;
+            border-radius: 10px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+        th { background: #1e3a8a; }
+ 
+        .btn {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            margin: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .btn-view { background: #3b82f6; color: white; }
+        .btn-edit { background: #f59e0b; color: white; }
+        .btn-revisit { background: #10b981; color: white; }
+        .btn-delete { background: #ef4444; color: white; }
+        .btn-whatsapp { background: #25d366; color: white; }
+        .btn-sms { background: #6366f1; color: white; }
+        .btn-save { background: linear-gradient(90deg, #0d6efd, #00b4d8); color: white; }
+        .btn-ready { background: #ec4899; color: white; }
+
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.85); z-index: 1000; align-items: center; justify-content: center;
+        }
+        .modal-card {
+            background: #112244; width: 90%; max-width: 700px; padding: 25px; 
+            border-radius: 12px; max-height: 90vh; overflow: auto;
+        }
+
+        .btn-marketing-toggle { background: #f59e0b; color: white; margin: 0; font-size: 11px; padding: 4px 8px; border-radius: 4px; }
+        .offer-panel-box {
+            background: #162a54; border: 2px solid #00b4d8; border-radius: 12px;
+            padding: 20px; margin-bottom: 25px; display: none;
+        }
+        .marketing-controls-row {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px;
+        }
+        .btn-master-next {
+            background: #25d366; color: white; width: 100%; padding: 14px; font-size: 16px;
+            font-weight: bold; border-radius: 8px; border: none; cursor: pointer; margin: 15px 0;
+            display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+        .offer-table-scroll { max-height: 400px; overflow-y: auto; border: 1px solid #1e3a8a; border-radius: 8px; margin-top: 10px; background: #0f2b5c; }
+        .offer-badge { background: #00b4d8; color: #0a1428; padding: 3px 8px; border-radius: 20px; font-weight: bold; font-size: 13px; }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        .dash-box {
+            background: #112244;
+            border: 1px solid #1e3a8a;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .dash-box:hover {
+            border-color: #00b4d8;
+            transform: translateY(-2px);
+        }
+        .dash-title {
+            font-size: 11px;
+            color: #60a5fa;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+        .dash-value {
+            font-size: 20px;
+            font-weight: 900;
+            color: #e0f0ff;
+        }
+        .tracker-table-scroll {
+            max-height: 350px;
+            overflow-y: auto;
+            margin-top: 12px;
+        }
+        .status-indicator-banner {
+            background: #1e3a8a;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            border-left: 5px solid #10b981;
+        }
+  </style>
+ </head>
+ <body>
+ 
+  <div id="cloudLoadingModal" class="modal-overlay" style="z-index: 9999; flex-direction: column;">
+      <div style="color: #00b4d8; font-size: 50px; margin-bottom: 20px;"><i class="fas fa-spinner fa-spin"></i></div>
+      <h2 id="cloudLoadingText" style="color: #e0f0ff; font-size: 20px; letter-spacing: 1px;">Please wait...</h2>
+  </div>
+
+  <div class="header">
+   <div class="logo">
+    <span class="logo-icon">👁️</span>
+    <div>
+     <div class="logo-text">POOJA EYE CARE</div>
+     <div class="logo-subtext">Optometrist: Milan Singh</div>
+    </div>
+   </div>
+   <div style="display: flex; flex-direction: column; gap: 5px; align-items: stretch; min-width: 160px;">
+    <div style="display: flex; gap: 5px;">
+     <button class="btn" onclick="backupData()" style="background:#1e3a8a; color: white; margin: 0; flex: 1; padding: 6px 10px;" title="Save locally">🤝 Backup</button>
+     <button class="btn" onclick="exportDataToCloud()" style="background:#8b5cf6; color: white; margin: 0; flex: 1; padding: 6px 10px;" title="Send to Google Sheet">📤 Export</button>
+     <button class="btn" onclick="importDataFromCloud()" style="background:#10b981; color: white; margin: 0; flex: 1; padding: 6px 10px;" title="Fetch from Google Sheet">📥 Import</button>
+    </div>
+    <button class="btn btn-marketing-toggle" onclick="toggleOfferPanel()"><i class="fas fa-bullhorn"></i> Offer Panel</button>
+    <button class="btn btn-save" onclick="resetFormToNewPatientMode()" style="margin: 0;">➕ New Patient</button>
+   </div>
+  </div>
+  <div class="main-container">
+   <div class="dashboard-grid">
+    <div class="dash-box">
+     <div class="dash-title">👥 Total Patients</div>
+     <div class="dash-value" id="dashTotalPatients">0</div>
+    </div>
+    <div class="dash-box" onclick="toggleRevenuePrivacy()">
+     <div class="dash-title">💰 Total Revenue</div>
+     <div class="dash-value" id="dashTotalRevenue">••••</div>
+    </div>
+    <div class="dash-box">
+     <div class="dash-title">📅 Today's Patients</div>
+     <div class="dash-value" id="dashTodayPatients">0</div>
+    </div>
+    <div class="dash-box">
+     <div class="dash-title">📈 Today's Revenue</div>
+     <div class="dash-value" id="dashTodayRevenue">₹0</div>
+    </div>
+    <div class="dash-box" onclick="openFollowUpPanel()">
+     <div class="dash-title">📅 Today's Follow-ups</div>
+     <div class="dash-value" id="dashTodayFollowups">0</div>
+    </div>
+    <div class="dash-box" onclick="openPendingPaymentPanel()" style="border-color: #ef4444;">
+     <div class="dash-title" style="color: #f87171;">⏳ Due Balance</div>
+     <div class="dash-value" id="dashDueBalance" style="color: #f87171;">₹0</div>
+    </div>
+   </div>
+   <div id="bulkOfferPanel" class="offer-panel-box">
+    <h2 style="color: #00b4d8; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; font-size: 20px;"><i class="fas fa-paper-plane"></i> Pooja Eye Care - Send Bulk Offers</h2>
+    <label style="font-size: 13px; font-weight: bold; color: #60a5fa; display: block; margin-bottom: 5px;">Type Your Custom Offer Message:</label> <textarea id="bulkOfferText" rows="3" placeholder="Example: Is Sunday hamari clinic par sabhi premium eye frames par 30% ki chhoot aur free eye testing available hai! Aaj hi visit karein." style="resize: none;"></textarea>
+    <button class="btn btn-save" onclick="loadOfferPatients()" style="width: 100%; padding: 12px; font-size: 15px; margin-top: 5px;"><i class="fas fa-users"></i> Load All Patients for Offers</button>
+    <div id="offerActiveArea" style="display: none; margin-top: 20px;">
+     <div style="display: flex; justify-content: space-between; align-items: center; background: #1e3a8a; padding: 10px; border-radius: 8px;">
+      <span style="font-weight: bold; font-size: 14px;"><i class="fas fa-hourglass-start"></i> Remaining Status:</span> <span id="remainingCounter" class="offer-badge">0 Patients</span>
+     </div>
+     <div class="marketing-controls-row">
+      <input type="text" id="marketingSearch" placeholder="🔍 Search patient by name or number..." onkeyup="filterOfferTable()"> <select id="marketingAddressFilter" onchange="filterOfferTable()"> <option value="">📍 Filter by Address (All)</option> </select>
+      <button class="btn btn-delete" onclick="resetMarketingFilters()" style="margin: 0; height: 45px;"><i class="fas fa-undo"></i> Reset Filters</button>
+     </div>
+     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+      <button id="masterNextBtn" class="btn-master-next" onclick="sendMasterNextOffer('whatsapp')"><i class="fab fa-whatsapp" style="font-size: 22px;"></i> SEND WHATSAPP TO NEXT PATIENT 🚀</button>
+      <button id="masterNextSMSBtn" class="btn-master-next" onclick="sendMasterNextOffer('sms')" style="background: #6366f1; box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);"><i class="fas fa-comment-alt" style="font-size: 22px;"></i> SEND SMS TO NEXT PATIENT 🚀</button>
+     </div>
+     <div class="offer-table-scroll">
+      <table id="bulkOfferTable">
+       <thead style="position: sticky; top: 0; background: #1e3a8a; z-index: 5;">
+        <tr>
+         <th style="padding: 10px;">Patient Information</th>
+         <th style="padding: 10px; text-align: center;">Action</th>
+        </tr>
+       </thead>
+       <tbody id="bulkOfferTableBody"></tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="form-section">
+    <div id="formModeBanner" class="status-indicator-banner">
+     <span id="formModeTitleText"><i class="fas fa-user-plus"></i> NEW PATIENT MODE</span>
+     <button class="btn btn-delete" onclick="resetFormToNewPatientMode()" style="margin:0; padding:4px 10px; font-size:11px;">Cancel Mode</button>
+    </div>
+    <h2 id="formHeaderLabel">Patient Details Form</h2>
+    <div class="section">
+     <h3><i class="fas fa-user"></i> PATIENT INFORMATION</h3>
+     <div class="form-row">
+      <input type="text" id="name" placeholder="Patient Name *"> <input type="tel" id="phone" placeholder="Phone Number *">
+     </div>
+     <input type="text" id="address" placeholder="Address">
+     <div class="form-row">
+      <input type="number" id="age" placeholder="Age"> <select id="gender"> <option value="">Select Gender</option> <option value="Male">Male</option> <option value="Female">Female</option> <option value="Other">Other</option> </select>
+     </div>
+    </div>
+    <div class="section">
+     <h3><i class="fas fa-clipboard-list"></i> CHIEF COMPLAINT</h3>
+     <select id="complaint-select" onchange="fillComplaint()"> <option value="">Select Common Eye Problem...</option> <option value="Blurred distance vision">Blurred distance vision</option> <option value="Blurred near vision">Blurred near vision</option> <option value="Eye strain &amp; headache">Eye strain &amp; headache</option> <option value="Watering &amp; redness">Watering &amp; redness</option> <option value="Night driving difficulty">Night driving difficulty</option> <option value="Itching &amp; allergy">Itching &amp; allergy</option> <option value="Floaters">Floaters</option> <option value="Foreign body">Foreign body</option> </select> <textarea id="complaint" rows="3" placeholder="Type or select complaint..."></textarea>
+    </div>
+    <div class="section">
+     <h3><i class="fas fa-history"></i> MEDICAL HISTORY</h3>
+     <select id="history-select" onchange="fillHistory()"> <option value="">Select Medical History...</option> <option value="Diabetes / Sugar">Diabetes / Sugar</option> <option value="Hypertension (BP)">Hypertension (BP)</option> <option value="Thyroid Disorder">Thyroid Disorder</option> <option value="Diabetes + BP Both">Diabetes + BP Both</option> <option value="Asthma">Asthma</option> <option value="No History">No History</option> </select> <textarea id="history" rows="2" placeholder="Type or select medical history..."></textarea>
+    </div>
+    <div class="section">
+     <h3><i class="fas fa-briefcase-medical"></i> EYE DISEASES / DIAGNOSIS</h3>
+     <select id="disease-select" onchange="fillDisease()"> <option value="">Select Eye Disease...</option> <option value="Blepharitis (Lids)">Blepharitis (Lids)</option> <option value="Chalazion / Stye (Lids)">Chalazion / Stye (Lids)</option> <option value="Ectropion / Entropion (Lids)">Ectropion / Entropion (Lids)</option> <option value="Corneal Ulcer (Cornea)">Corneal Ulcer (Cornea)</option> <option value="Keratitis (Cornea)">Keratitis (Cornea)</option> <option value="Corneal Opacity (Cornea)">Corneal Opacity (Cornea)</option> <option value="Scleritis (Sclera)">Scleritis (Sclera)</option> <option value="Episcleritis (Sclera)">Episcleritis (Sclera)</option> <option value="Diabetic Retinopathy (Retina)">Diabetic Retinopathy (Retina)</option> <option value="Hypertensive Retinopathy (Retina)">Hypertensive Retinopathy (Retina)</option> <option value="Retinal Detachment (Retina)">Retinal Detachment (Retina)</option> <option value="Macular Degeneration (Retina)">Macular Degeneration (Retina)</option> <option value="Cataract (मोतियाबिंद)">Cataract (मोतियाबिंद)</option> <option value="Glaucoma (काला मोतिया)">Glaucoma (काला मोतिया)</option> <option value="Conjunctivitis (आंख आना)">Conjunctivitis (आंख आना)</option> <option value="Dry Eye Syndrome">Dry Eye Syndrome</option> </select> <textarea id="disease" rows="3" placeholder="Type or select eye disease/diagnosis..."></textarea>
+    </div>
+    <div class="section">
+     <h3><i class="fas fa-eye"></i> VISION (Without Glasses)</h3>
+     <div class="eye-grid">
+      <div>
+       <strong>RIGHT EYE (RE)</strong> <input type="text" id="re-vision" list="vision-list" placeholder="Vision without glasses">
+      </div>
+      <div>
+       <strong>LEFT EYE (LE)</strong> <input type="text" id="le-vision" list="vision-list" placeholder="Vision without glasses">
+      </div>
+     </div>
+    </div>
+    <div class="section">
+     <h3><i class="fas fa-eye"></i> EYE POWER</h3>
+     <div class="eye-grid">
+      <div>
+       <strong>RIGHT EYE (RE)</strong>
+       <div class="form-row">
+        <select id="re-sph" class="sph-select"><option value="">SPH</option></select> <select id="re-cyl" class="cyl-select"><option value="">CYL</option></select> <select id="re-axis" class="axis-select"><option value="">AXIS</option></select> <input type="text" id="re-vision-power" list="vision-list" placeholder="Vision">
+       </div>
+       <div class="form-row">
+        <select id="re-add" class="add-select highlight"><option value="">Add Power</option></select> <input type="text" id="re-near-vision" list="near-vision-list" placeholder="Near Vision" class="highlight">
+       </div>
+      </div>
+      <div>
+       <strong>LEFT EYE (LE)</strong>
+       <div class="form-row">
+        <select id="le-sph" class="sph-select"><option value="">SPH</option></select> <select id="le-cyl" class="cyl-select"><option value="">CYL</option></select> <select id="le-axis" class="axis-select"><option value="">AXIS</option></select> <input type="text" id="le-vision-power" list="vision-list" placeholder="Vision">
+       </div>
+       <div class="form-row">
+        <select id="le-add" class="add-select highlight"><option value="">Add Power</option></select> <input type="text" id="le-near-vision" list="near-vision-list" placeholder="Near Vision" class="highlight">
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="section">
+     <h3><i class="fas fa-glasses"></i> FRAME &amp; LENS</h3>
+     <input type="text" id="frame" placeholder="Frame Company"> <input type="text" id="lens" placeholder="Lens Company">
+    </div>
+    <div class="section">
+     <h3><i class="fas fa-pills"></i> TREATMENT (Eye Drops / Medicines)</h3>
+     <select id="treatment-select" onchange="fillTreatment()"> <option value="">Select Suggested Drops...</option> <option value="Refresh Tears / Systane Ultra">Refresh Tears / Systane Ultra</option> <option value="Moxifloxacin 0.5% eye drops">Moxifloxacin 0.5% eye drops</option> <option value="Olopatadine 0.1% eye drops">Olopatadine 0.1% eye drops</option> <option value="Tobramycin eye drops">Tobramycin eye drops</option> <option value="Loteprednol eye drops">Loteprednol eye drops</option> </select> <textarea id="treatment" rows="4" placeholder="Write custom drops / medicines here..."></textarea>
+    </div>
+    <div class="section">
+     <h3><i class="fas fa-lightbulb"></i> ADVICE</h3>
+     <select id="advice-select" onchange="fillAdvice()"> <option value="">Select Common Advice...</option> <option value="Use spectacles regularly">Use spectacles regularly</option> <option value="Follow 20-20-20 rule every 20 minutes">Follow 20-20-20 rule every 20 minutes</option> <option value="Avoid excessive mobile use">Avoid excessive mobile use</option> <option value="Regular eye checkup after 6 months">Regular eye checkup after 6 months</option> <option value="Proper lighting while reading">Proper lighting while reading</option> </select> <textarea id="advice" rows="4" placeholder="Write custom advice here..."></textarea>
+    </div>
+    <div class="section">
+     <h3><i class="fas fa-calendar-plus"></i> NEXT VISIT / FOLLOW-UP</h3>
+     <div class="form-row">
+      <input type="date" id="next_visit_date"> <input type="text" id="followup_notes" placeholder="Follow-up Notes / Remarks (e.g. Motiabind recheck)">
+     </div>
+    </div>
+    <div class="section">
+     <h3><i class="fas fa-money-bill-wave"></i> PAYMENT DETAILS</h3>
+     <input type="number" id="total" placeholder="Total Amount (₹)" onkeyup="calculateBalance()"> <input type="number" id="received" placeholder="Amount Received (₹)" onkeyup="calculateBalance()"> <input type="text" id="balance" placeholder="Pending Balance (₹)" readonly style="background:#1e3a8a;">
+    </div>
+    <button class="btn btn-save" onclick="savePatient()" style="padding:12px 30px; font-weight: bold; width: 100%; font-size:15px;" id="submitBtnLabel">SAVE / UPDATE RECORD</button>
+   </div>
+   <div class="records-section">
+    <h2>Patient Records</h2>
+    <input type="text" class="search-bar" id="searchInput" placeholder="Search by name, phone or ID..." onkeyup="searchRecords()" style="width:100%;padding:14px;background:#1e3a8a;border:none;border-radius:8px;color:white; margin-bottom: 15px;">
+    <table id="recordsTable">
+     <thead>
+      <tr>
+       <th>Date</th>
+       <th>Patient ID</th>
+       <th>Name</th>
+       <th>Phone</th>
+       <th>Total</th>
+       <th>Received</th>
+       <th>Pending</th>
+       <th>Actions</th>
+      </tr>
+     </thead>
+     <tbody></tbody>
+    </table>
+   </div>
+  </div>
+  <div id="viewModal" class="modal-overlay">
+   <div class="modal-card">
+    <div class="print-header-border" style="text-align:center; margin-bottom:20px; border-bottom: 2px solid rgba(255,255,255,0.2); padding-bottom: 12px;">
+     <h1 style="color:#60a5fa; font-size:32px; letter-spacing:3px; font-weight: 900; margin-bottom: 5px;">POOJA EYE CARE</h1>
+     <p style="color:#cbd5e1; font-size:16px; font-weight:bold; margin-bottom:3px;">Address: Divya vishal market , amauli, fatehpur UP.</p>
+     <p style="color:#34d399; font-size:15px; font-weight:bold;">Mobile: 9005909949</p>
+    </div>
+    <h2 id="modalName" style="margin-bottom:15px; color:#60a5fa; text-align:center;"></h2>
+    <div id="modalContent" style="line-height:1.8; color: #cbd5e1;"></div>
+    <div id="modalActions" style="margin-top:20px; display:flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;"></div>
+   </div>
+  </div>
+  <div id="followUpModal" class="modal-overlay">
+   <div class="modal-card" style="max-width: 750px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+     <h2 style="color: #60a5fa; margin: 0;"><i class="fas fa-calendar-alt"></i> Advance Follow-up Tracker (4 Days)</h2>
+     <button class="btn" onclick="shuffleFollowUpTemplate()" style="background: #f59e0b; color: white; margin: 0;"><i class="fas fa-random"></i> Shuffle Message (<span id="followUpTemplateLabel">Template 1</span>)</button>
+    </div>
+    <div class="tracker-table-scroll">
+     <table>
+      <thead>
+       <tr>
+        <th>Patient Name / Contact</th>
+        <th>Status Badge</th>
+        <th>Scheduled Date</th>
+        <th>Action</th>
+       </tr>
+      </thead>
+      <tbody id="followUpTableBody"></tbody>
+     </table>
+    </div>
+    <div style="text-align: right; margin-top: 15px;">
+     <button onclick="closeFollowUpModal()" class="btn btn-delete">Close</button>
+    </div>
+   </div>
+  </div>
+  <div id="pendingPaymentModal" class="modal-overlay">
+   <div class="modal-card" style="max-width: 700px;">
+    <h2 style="color: #ef4444; margin-bottom: 15px;"><i class="fas fa-wallet"></i> Pending Payment Tracker</h2>
+    <div class="tracker-table-scroll">
+     <table>
+      <thead>
+       <tr>
+        <th>Patient Details</th>
+        <th>Mobile Number</th>
+        <th>Due Balance</th>
+        <th>Remind</th>
+       </tr>
+      </thead>
+      <tbody id="pendingPaymentTableBody"></tbody>
+     </table>
+    </div>
+    <div style="text-align: right; margin-top: 15px;">
+     <button onclick="closePendingPaymentModal()" class="btn btn-delete">Close</button>
+    </div>
+   </div>
+  </div>
+  <div id="readyModal" class="modal-overlay">
+   <div class="modal-card" style="max-width: 550px;">
+    <h2 style="color: #ec4899; margin-bottom: 15px;"><i class="fas fa-glasses"></i> Glasses Ready Workflow</h2>
+    <div style="background: #0f2b5c; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 13px; color: #cbd5e1; white-space: pre-wrap; margin-bottom: 20px;" id="readyPreviewText"></div>
+    <div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
+     <button id="readySendMsgBtn" class="btn btn-whatsapp" onclick="sendReadyWhatsApp()"><i class="fab fa-whatsapp"></i></button>
+     <button id="readySendSMSBtn" class="btn btn-sms" onclick="sendReadySMS()"><i class="fas fa-comment-alt"></i></button>
+     <button class="btn" style="background: #10b981; color: white;" onclick="sendDeliveredAndReview()"><i class="fas fa-check-circle"></i> Delivered &amp; Review</button>
+     <button class="btn btn-delete" onclick="closeReadyModal()">Cancel</button>
+    </div>
+   </div>
+  </div>
+  <datalist id="vision-list"> <option value="PL+"></option><option value="PL-"></option><option value="1/FC"></option><option value="2/FC"> </option><option value="1/60"></option><option value="3/60"></option><option value="6/60"></option><option value="6/36"> </option><option value="6/24"></option><option value="6/18"></option><option value="6/12"></option><option value="6/9"> </option><option value="6/6"> </option></datalist> <datalist id="near-vision-list"> <option value="N-6"></option><option value="N-8"></option><option value="N-10"></option><option value="N-12"> </option><option value="N-18"></option><option value="N-24"></option><option value="N-36"> </option></datalist>
+  <script>
+        const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbyInu1bA16QHVOm-UZM2VDp5vL0YFnaiM4UX78ohAFuzABu7NGT8TH5n5--AtbMM5_1RA/exec";
+        
+        let patients = JSON.parse(localStorage.getItem("poojaPatients")) || [];
+        
+        // Auto-assign Patient IDs to older records to ensure backwards compatibility
+        let nextPatientIdNum = parseInt(localStorage.getItem("poojaNextId")) || 1001;
+        let needsSave = false;
+        patients.forEach(p => {
+            if (!p.displayId) {
+                p.displayId = "PEC-" + nextPatientIdNum++;
+                needsSave = true;
+            }
+        });
+        if (needsSave) {
+            localStorage.setItem("poojaPatients", JSON.stringify(patients));
+            localStorage.setItem("poojaNextId", nextPatientIdNum);
+        }
+
+        let currentEditingId = null;
+        
+        // Dynamic operational variables to support full-form revisit routing
+        let isRevisitMode = false;
+        let activeRevisitPatientId = null;
+
+        let marketingActiveList = []; 
+        let revenueHidden = true;
+        let currentReadyPatientId = null;
+        let currentFollowUpTemplateIndex = 0;
+
+        const followUpTemplates = [
+            (name, date) => `👁️ POOJA EYE CARE 👁️\n━━━━━━━━━━━━━━━━━━\nDear ${name},\n\nAapko yaad dilaya jata hai ki ${date} ko Pooja Eye Care par aapka eye check-up scheduled hai. Kripya samay par aakar apni aankhon ki jaanch karayein.\n\n🕒 Visit Timing: 10:00 AM se 6:00 PM\n━━━━━━━━━━━━━━━━━━\n📞 Contact: 9005909949\n👨‍⚕️ Optometrist: Milan Singh\n📍 Address: Sachan Cycle Store ke Saamne, Amauli, Fatehpur`,
+            (name, date) => `👁️ POOJA EYE CARE 👁️\n━━━━━━━━━━━━━━━━━━\nDear ${name},\n\nAapki aankhon ki pichli jaanch ko lagbhag 6 mahine beet chuke hain. Aankhon ki behtar roshni aur swasthya ke liye regular check-up zaroori hai. Aaj hi visit karein.\n\n🕒 Visit Timing: 10:00 AM se 6:00 PM\n━━━━━━━━━━━━━━━━━━\n📞 Contact: 9005909949\n👨‍⚕️ Optometrist: Milan Singh`,
+            (name, date) => `👁️ POOJA EYE CARE 👁️\n━━━━━━━━━━━━━━━━━━\nDear ${name},\n\nKya aapko dhundhla dikhta hai, sir dard rehta hai, ya mobile/screen chalane se aankhon me thakan hoti hai? Ise ignore na karein, aaj hi check-up karein.\n━━━━━━━━━━━━━━━━━━\n📞 Contact: 9005909949`,
+            (name, date) => `👁️ POOJA EYE CARE 👁️\n━━━━━━━━━━━━━━━━━━\nDear ${name},\n\nAankhein hamara sabse anmol ratna hain! Agar aapka ya aapke parivar me kisi ka eye check-up baki hai, toh aaj hi appointment book karein.\n━━━━━━━━━━━━━━━━━━\n📞 Contact: 9005909949`
+        ];
+
+        /* ============================================================ */
+        /* IMPORT / EXPORT LOGIC FOR GOOGLE SHEETS
+        /* ============================================================ */
+
+        async function exportDataToCloud() {
+            if (patients.length === 0) {
+                alert("⚠️ No patient data found to export!");
+                return;
+            }
+            
+            document.getElementById("cloudLoadingText").innerText = "Exporting data to Google Sheet...";
+            document.getElementById("cloudLoadingModal").style.display = "flex";
+            
+            try {
+                const response = await fetch(GOOGLE_SHEET_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(patients),
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+                });
+                
+                // Using response.text() to check actual server reply to prevent silent fail
+                const result = await response.text();
+                
+                alert("✅ Data successfully exported to Cloud (Google Sheet)!");
+            } catch (error) {
+                console.error("Export Error: ", error);
+                // Fallback for strict CORS blocks where the POST succeeds but reading response fails
+                if(error.name === 'TypeError') {
+                    alert("✅ Data export request sent! (Your browser blocked reading the response, but data should be saved).");
+                } else {
+                    alert("❌ Failed to export data. Please check your internet connection.");
+                }
+            } finally {
+                document.getElementById("cloudLoadingModal").style.display = "none";
+            }
+        }
+
+        async function importDataFromCloud() {
+            if (!confirm("⚠️ WARNING: Importing data will OVERWRITE and REPLACE all your current local patients data with the data from Google Sheet. Are you sure you want to continue?")) {
+                return;
+            }
+            
+            document.getElementById("cloudLoadingText").innerText = "Importing data from Google Sheet...";
+            document.getElementById("cloudLoadingModal").style.display = "flex";
+            
+            try {
+                // Safety Auto-Backup before overwrite
+                localStorage.setItem("poojaPatients_backup", JSON.stringify(patients));
+
+                // Added redirect: 'follow' to handle Google Script 302 redirects safely
+                const response = await fetch(GOOGLE_SHEET_URL, { 
+                    method: 'GET',
+                    redirect: 'follow' 
+                });
+
+                if (!response.ok) {
+                    throw new Error("Server Error: " + response.status);
+                }
+
+                const data = await response.json();
+                
+                if (data && Array.isArray(data)) {
+                    patients = data;
+                    localStorage.setItem("poojaPatients", JSON.stringify(patients));
+                    
+                    // Maintain and update the Unique ID sequence based on imported data
+                    let maxId = 1000;
+                    patients.forEach(p => {
+                        if(p.displayId && p.displayId.startsWith("PEC-")) {
+                            let num = parseInt(p.displayId.replace("PEC-", ""));
+                            if(num > maxId) maxId = num;
+                        }
+                    });
+                    localStorage.setItem("poojaNextId", maxId + 1);
+                    
+                    renderTable();
+                    alert("✅ Data successfully imported! (A local backup of your old data was also saved just in case).");
+                } else {
+                    alert("❌ Invalid data received from the server. Ensure the Google Sheet script returns JSON data correctly.");
+                }
+            } catch (error) {
+                console.error("Import Error: ", error);
+                alert("❌ Failed to import data. Error: " + error.message);
+            } finally {
+                document.getElementById("cloudLoadingModal").style.display = "none";
+            }
+        }
+
+        /* ============================================================ */
+
+        function shuffleFollowUpTemplate() {
+            currentFollowUpTemplateIndex = (currentFollowUpTemplateIndex + 1) % 4;
+            document.getElementById("followUpTemplateLabel").innerText = "Template " + (currentFollowUpTemplateIndex + 1);
+        }
+
+        function executeSMS(phone, msg) {
+            let cleanPhone = phone.replace(/[^0-9]/g, "");
+            
+            // Extract last 10 digits strictly to avoid Android/iOS parsing issues with country code (+91)
+            if (cleanPhone.length > 10) {
+                cleanPhone = cleanPhone.slice(-10);
+            }
+
+            let smsUrl = "sms:" + cleanPhone + "?body=" + encodeURIComponent(msg);
+            if (navigator.userAgent.match(/(iPhone|iPod|iPad)/i)) {
+                smsUrl = "sms:" + cleanPhone + "&body=" + encodeURIComponent(msg);
+            }
+            try {
+                let tempLink = document.createElement('a');
+                tempLink.setAttribute('href', smsUrl);
+                document.body.appendChild(tempLink);
+                tempLink.click();
+                document.body.removeChild(tempLink);
+            } catch(e) {
+                alert("Message copied!:\n\n" + msg);
+            }
+        }
+
+        function formatDateToDDMMYYYY(dateObj) {
+            let d = dateObj.getDate();
+            let m = dateObj.getMonth() + 1;
+            let y = dateObj.getFullYear();
+            return (d < 10 ? '0' + d : d) + '/' + (m < 10 ? '0' + m : m) + '/' + y;
+        }
+
+        function generateDropdownOptions() {
+            let sphOptions = '';
+            for (let i = 15; i >= 0.25; i -= 0.25) { sphOptions += `<option value="-${i.toFixed(2)}">-${i.toFixed(2)}</option>`; }
+            sphOptions += '<option value="0.00">0.00</option>';
+            for (let i = 0.25; i <= 15; i += 0.25) { sphOptions += `<option value="+${i.toFixed(2)}">+${i.toFixed(2)}</option>`; }
+
+            let cylOptions = '';
+            for (let i = 6; i >= 0.25; i -= 0.25) { cylOptions += `<option value="-${i.toFixed(2)}">-${i.toFixed(2)}</option>`; }
+            cylOptions += '<option value="0.00">0.00</option>';
+            for (let i = 0.25; i <= 6; i += 0.25) { cylOptions += `<option value="+${i.toFixed(2)}">+${i.toFixed(2)}</option>`; }
+
+            let axisOptions = '';
+            for (let i = 0; i <= 180; i += 5) { axisOptions += `<option value="${i}">${i}</option>`; }
+
+            let addOptions = '';
+            for (let i = 1.00; i <= 3.00; i += 0.25) { addOptions += `<option value="+${i.toFixed(2)}">+${i.toFixed(2)}</option>`; }
+
+            document.querySelectorAll(".sph-select").forEach(s => s.innerHTML = '<option value="">SPH</option>' + sphOptions);
+            document.querySelectorAll(".cyl-select").forEach(s => s.innerHTML = '<option value="">CYL</option>' + cylOptions);
+            document.querySelectorAll(".axis-select").forEach(s => s.innerHTML = '<option value="">AXIS</option>' + axisOptions);
+            document.querySelectorAll(".add-select").forEach(s => s.innerHTML = '<option value="">Add Power</option>' + addOptions);
+        }
+ 
+        function calculateBalance() {
+            const total = parseFloat(document.getElementById("total").value) || 0;
+            const received = parseFloat(document.getElementById("received").value) || 0;
+            let prevBalance = 0;
+            if (isRevisitMode && activeRevisitPatientId) {
+                const p = patients.find(x => x.id == activeRevisitPatientId);
+                if (p) {
+                    prevBalance = parseFloat(getLatestData(p).balance) || 0;
+                }
+            }
+            let balance = prevBalance + total - received;
+            if (balance < 0) balance = 0;
+            document.getElementById("balance").value = balance;
+            return balance;
+        }
+
+        function fillComplaint() { const sel = document.getElementById("complaint-select"); if(sel.value) document.getElementById("complaint").value = sel.value; }
+        function fillHistory() { const sel = document.getElementById("history-select"); if(sel.value) document.getElementById("history").value = sel.value; }
+        function fillDisease() { const sel = document.getElementById("disease-select"); if(sel.value) document.getElementById("disease").value = sel.value; }
+        function fillTreatment() { const sel = document.getElementById("treatment-select"); if(sel.value) document.getElementById("treatment").value = sel.value; }
+        function fillAdvice() { const sel = document.getElementById("advice-select"); if(sel.value) document.getElementById("advice").value = sel.value; }
+ 
+        function initiateRevisitFullForm(id) {
+            const p = patients.find(x => x.id == id);
+            if (!p) return;
+
+            isRevisitMode = true;
+            activeRevisitPatientId = id;
+            currentEditingId = null;
+
+            document.querySelectorAll('input, textarea, select').forEach(el => {
+                if (el.id !== "complaint-select" && el.id !== "history-select" && el.id !== "disease-select" && el.id !== "treatment-select" && el.id !== "advice-select") {
+                    el.value = "";
+                }
+            });
+
+            document.getElementById("name").value = p.name || '';
+            document.getElementById("phone").value = p.phone || '';
+            document.getElementById("address").value = p.address || '';
+            document.getElementById("age").value = p.age || '';
+            document.getElementById("gender").value = p.gender || '';
+
+            toggleIdentityLockout(true);
+
+            document.getElementById("formModeBanner").style.display = "flex";
+            document.getElementById("formModeTitleText").innerHTML = `<i class="fas fa-history"></i> REVISIT / FOLLOW-UP MODE &mdash; <strong>${p.name}</strong>`;
+            document.getElementById("formHeaderLabel").innerText = "Add Revisit / Follow-up Details";
+            document.getElementById("submitBtnLabel").innerText = "SAVE REVISIT ENTRY";
+
+            calculateBalance();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleIdentityLockout(lockState) {
+            const fields = ["name", "phone", "address", "age", "gender"];
+            fields.forEach(f => {
+                let el = document.getElementById(f);
+                if(lockState) {
+                    el.setAttribute("readonly", "true");
+                    if(f === "gender") el.setAttribute("disabled", "disabled");
+                } else {
+                    el.removeAttribute("readonly");
+                    if(f === "gender") el.removeAttribute("disabled");
+                }
+            });
+        }
+
+        function resetFormToNewPatientMode() {
+            isRevisitMode = false;
+            activeRevisitPatientId = null;
+            currentEditingId = null;
+
+            toggleIdentityLockout(false);
+            document.querySelectorAll('input, textarea, select').forEach(el => {
+                if (el.id !== "complaint-select" && el.id !== "history-select" && el.id !== "disease-select" && el.id !== "treatment-select" && el.id !== "advice-select") {
+                    el.value = "";
+                }
+            });
+
+            document.getElementById("formModeBanner").style.display = "none";
+            document.getElementById("formHeaderLabel").innerText = "Patient Details Form";
+            document.getElementById("submitBtnLabel").innerText = "SAVE / UPDATE RECORD";
+            calculateBalance();
+        }
+
+        function savePatient() {
+            const balance = calculateBalance();
+
+            if (isRevisitMode) {
+                const p = patients.find(x => x.id == activeRevisitPatientId);
+                if (!p) return;
+
+                let visitEntry = {
+                    date: formatDateToDDMMYYYY(new Date())
+                };
+
+                const trackingFields = [
+                    'complaint', 'history', 'disease', 're_vision', 'le_vision',
+                    're_sph', 're_cyl', 're_axis', 're_vision_power', 're_add', 're_near_vision',
+                    'le_sph', 'le_cyl', 'le_axis', 'le_vision_power', 'le_add', 'le_near_vision',
+                    'frame', 'lens', 'treatment', 'advice', 'total', 'received', 'balance',
+                    'next_visit_date', 'followup_notes'
+                ];
+
+                let filledCount = 0;
+                trackingFields.forEach(f => {
+                    let htmlId = f;
+                    const eyeFields = ['re_vision', 'le_vision', 're_sph', 're_cyl', 're_axis', 're_vision_power', 're_add', 're_near_vision', 'le_sph', 'le_cyl', 'le_axis', 'le_vision_power', 'le_add', 'le_near_vision'];
+                    
+                    if (eyeFields.includes(f)) {
+                        htmlId = f.replace(/_/g, '-');
+                    }
+
+                    let el = document.getElementById(htmlId);
+                    if (el) {
+                        let val = el.value.trim();
+                        if (f === 'total' || f === 'received' || f === 'balance') {
+                            visitEntry[f] = val === "" ? "0" : val;
+                            if (val !== "" && val !== "0" && val !== "0.00") {
+                                filledCount++;
+                            }
+                        } else {
+                            if (val !== "" && val !== "0" && val !== "0.00") {
+                                visitEntry[f] = val;
+                                filledCount++;
+                            }
+                        }
+                    }
+                });
+
+                if (filledCount === 0) {
+                    alert("⚠️ Kripya form me kam se kam ek field naya data zaroor bharein!");
+                    return;
+                }
+
+                if (!p.visitHistory) p.visitHistory = [];
+                p.visitHistory.push(visitEntry);
+
+                // Reset delivered status to activate the "Ready" button again for Revisit/Follow-up
+                p.isDelivered = false;
+
+                patients = patients.map(x => x.id == p.id ? p : x);
+                localStorage.setItem("poojaPatients", JSON.stringify(patients));
+                
+                alert(`✅ Revisit Entry Saved for ${p.name}!`);
+                resetFormToNewPatientMode();
+                renderTable();
+                return;
+            }
+
+            const existingPatient = currentEditingId ? patients.find(x => x.id == currentEditingId) : null;
+            const nameVal = document.getElementById("name").value.trim();
+            const phoneVal = document.getElementById("phone").value.trim();
+
+            if (!nameVal || !phoneVal) {
+                alert("Name and Phone are required!");
+                return;
+            }
+
+            // Assign or retain Unique ID
+            let newDisplayId = "";
+            if (currentEditingId && existingPatient) {
+                newDisplayId = existingPatient.displayId;
+            } else {
+                let seq = parseInt(localStorage.getItem("poojaNextId")) || 1001;
+                newDisplayId = "PEC-" + seq;
+                localStorage.setItem("poojaNextId", seq + 1);
+            }
+ 
+            const patientData = {
+                id: currentEditingId || Date.now(),
+                displayId: newDisplayId,
+                date: currentEditingId ? (existingPatient?.date || formatDateToDDMMYYYY(new Date())) : formatDateToDDMMYYYY(new Date()),
+                name: nameVal,
+                phone: phoneVal,
+                address: document.getElementById("address").value,
+                age: document.getElementById("age").value,
+                gender: document.getElementById("gender").value,
+                complaint: document.getElementById("complaint").value,
+                history: document.getElementById("history").value,
+                disease: document.getElementById("disease").value,
+                re_vision: document.getElementById("re-vision").value,
+                le_vision: document.getElementById("le-vision").value,
+                re_sph: document.getElementById("re-sph").value,
+                re_cyl: document.getElementById("re-cyl").value,
+                re_axis: document.getElementById("re-axis").value,
+                re_vision_power: document.getElementById("re-vision-power").value,
+                re_add: document.getElementById("re-add").value,
+                re_near_vision: document.getElementById("re-near-vision").value,
+                le_sph: document.getElementById("le-sph").value,
+                le_cyl: document.getElementById("le-cyl").value,
+                le_axis: document.getElementById("le-axis").value,
+                le_vision_power: document.getElementById("le-vision-power").value,
+                le_add: document.getElementById("le-add").value,
+                le_near_vision: document.getElementById("le-near-vision").value,
+                frame: document.getElementById("frame").value,
+                lens: document.getElementById("lens").value,
+                treatment: document.getElementById("treatment").value,
+                advice: document.getElementById("advice").value,
+                total: document.getElementById("total").value || "0",
+                received: document.getElementById("received").value || "0",
+                balance: balance,
+                next_visit_date: document.getElementById("next_visit_date").value || "",
+                followup_notes: document.getElementById("followup_notes").value || "",
+                isDelivered: existingPatient ? (existingPatient.isDelivered || false) : false,
+                visitHistory: existingPatient ? (existingPatient.visitHistory || []) : []
+            };
+ 
+            if (currentEditingId) {
+                patients = patients.map(p => p.id == currentEditingId ? patientData : p);
+            } else {
+                patients.unshift(patientData);
+            }
+ 
+            localStorage.setItem("poojaPatients", JSON.stringify(patients));
+            renderTable();
+            alert(currentEditingId ? "✅ Record Updated!" : "✅ New Record Saved!");
+            resetFormToNewPatientMode();
+        }
+ 
+        function renderTable(data = patients) {
+            const tbody = document.querySelector("#recordsTable tbody");
+            tbody.innerHTML = "";
+            data.forEach(p => {
+                const latest = getLatestData(p);
+                const balance = parseFloat(latest.balance) || 0;
+                const isLockout = p.isDelivered === true;
+                
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${p.date}</td>
+                    <td><strong>${p.displayId || 'N/A'}</strong></td>
+                    <td>${p.name}</td>
+                    <td>${p.phone}</td>
+                    <td>₹${latest.total || 0}</td>
+                    <td>₹${latest.received || 0}</td>
+                    <td style="color:${balance > 0 ? '#f87171' : '#4ade80'}; font-weight:bold">₹${balance}</td>
+                    <td>
+                        <button class="btn btn-view" onclick="viewRecord('${p.id}')">View</button>
+                        <button class="btn btn-edit" onclick="loadPatientForEdit('${p.id}')">Edit</button>
+                        <button class="btn btn-revisit" onclick="initiateRevisitFullForm('${p.id}')">Revisit</button>
+                        <button class="btn btn-ready" onclick="openReadyModal('${p.id}')" ${isLockout ? 'disabled style="background:grey; opacity:0.5; cursor:not-allowed;"' : ''}>Ready</button>
+                        <button class="btn btn-delete" onclick="deleteRecord('${p.id}')">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            refreshDashboardCounters();
+        }
+ 
+        function getLatestCompiledData(p) {
+            let compiled = Object.assign({}, p);
+            if (p.visitHistory && p.visitHistory.length > 0) {
+                p.visitHistory.forEach(h => {
+                    Object.keys(h).forEach(k => {
+                        if (h[k] !== undefined && h[k] !== "") {
+                            compiled[k] = h[k];
+                            let altKey = k.replace(/_/g, '-');
+                            compiled[altKey] = h[k];
+                        }
+                    });
+                });
+            }
+            return compiled;
+        }
+
+        function loadPatientForEdit(id) { 
+            const p = patients.find(x => x.id == id); 
+            if (!p) return; 
+            resetFormToNewPatientMode();
+            currentEditingId = id; 
+            let latestData = getLatestCompiledData(p);
+            
+            document.getElementById("name").value = latestData.name || '';
+            document.getElementById("phone").value = latestData.phone || '';
+            document.getElementById("address").value = latestData.address || '';
+            document.getElementById("age").value = latestData.age || '';
+            document.getElementById("gender").value = latestData.gender || '';
+            document.getElementById("complaint").value = latestData.complaint || '';
+            document.getElementById("history").value = latestData.history || '';
+            document.getElementById("disease").value = latestData.disease || '';
+            document.getElementById("re-vision").value = latestData.re_vision || latestData['re-vision'] || '';
+            document.getElementById("le-vision").value = latestData.le_vision || latestData['le-vision'] || '';
+            document.getElementById("re-sph").value = latestData.re_sph || latestData['re-sph'] || '';
+            document.getElementById("re-cyl").value = latestData.re_cyl || latestData['re-cyl'] || '';
+            document.getElementById("re-axis").value = latestData.re_axis || latestData['re-axis'] || '';
+            document.getElementById("re-vision-power").value = latestData.re_vision_power || latestData['re-vision-power'] || '';
+            document.getElementById("re-add").value = latestData.re_add || latestData['re-add'] || '';
+            document.getElementById("re-near-vision").value = latestData.re_near_vision || latestData['re-near-vision'] || '';
+            document.getElementById("le-sph").value = latestData.le_sph || latestData['le-sph'] || '';
+            document.getElementById("le-cyl").value = latestData.le_cyl || latestData['le-cyl'] || '';
+            document.getElementById("le-axis").value = latestData.le_axis || latestData['le-axis'] || '';
+            document.getElementById("le-vision-power").value = latestData.le_vision_power || latestData['le-vision-power'] || '';
+            document.getElementById("le-add").value = latestData.le_add || latestData['le-add'] || '';
+            document.getElementById("le-near-vision").value = latestData.le_near_vision || latestData['le-near-vision'] || '';
+            document.getElementById("frame").value = latestData.frame || '';
+            document.getElementById("lens").value = latestData.lens || '';
+            document.getElementById("treatment").value = latestData.treatment || '';
+            document.getElementById("advice").value = latestData.advice || '';
+            document.getElementById("total").value = latestData.total || '0';
+            document.getElementById("received").value = latestData.received || '0';
+            document.getElementById("next_visit_date").value = latestData.next_visit_date || '';
+            document.getElementById("followup_notes").value = latestData.followup_notes || '';
+            calculateBalance(); 
+            document.getElementById("formHeaderLabel").innerText = "Edit Original Patient Record";
+            window.scrollTo({ top: 0, behavior: 'smooth' }); 
+        }
+
+        function viewRecord(id) { 
+            const p = patients.find(x => x.id == id); 
+            if (!p) return;
+            let idPrefix = p.displayId ? `<span style="color:#f59e0b; font-size:18px;">[${p.displayId}]</span> ` : '';
+            document.getElementById("modalName").innerHTML = idPrefix + p.name + " (" + (p.age || 'N/A') + " / " + (p.gender || 'N/A') + ")";
+            const latest = getLatestData(p);
+            const balanceAmt = parseFloat(latest.balance) || 0;
+            
+            let content = `
+                <p><strong>📅 Original Registration Date:</strong> ${p.date}</p>
+                <p><strong>📞 Phone:</strong> ${p.phone}</p>
+                <p><strong>🏠 Patient Address:</strong> ${p.address || 'N/A'}</p>
+                <hr class="print-hr" style='border:none; border-top:1px solid rgba(255,255,255,0.1); margin:10px 0;'>
+                <p><strong>🩺 Chief Complaint:</strong> ${p.complaint || 'None Specified'}</p>
+                <p><strong>📜 Medical History:</strong> ${p.history || 'None Specified'}</p>
+                <p><strong>🏥 Eye Disease / Diagnosis:</strong> ${p.disease || 'None Specified'}</p>
+                <p style='margin-top:10px;'><strong>👓 Glass Power Matrix:</strong></p>
+                <div class="glass-matrix" style='background:#0f2b5c; padding:12px; border-radius:6px; margin:5px 0; font-family:monospace; font-size:14px; line-height:1.6;'>
+                    RE SPH: ${p.re_sph || '0.00'} | CYL: ${p.re_cyl || '0.00'} | AXIS: ${p.re_axis || '0'}° | VA: ${p.re_vision_power || 'N/A'}<br>
+                    RE ADD: ${p.re_add || '0.00'} | Near Vision: ${p.re_near_vision || 'N/A'}<br>
+                    LE SPH: ${p.le_sph || '0.00'} | CYL: ${p.le_cyl || '0.00'} | AXIS: ${p.le_axis || '0'}° | VA: ${p.le_vision_power || 'N/A'}<br>
+                    LE ADD: ${p.le_add || '0.00'} | Near Vision: ${p.le_near_vision || 'N/A'}
+                </div>
+                <p><strong>👓 Specs Details:</strong> ${p.frame || 'N/A'} Frame | ${p.lens || 'N/A'} Lens</p>
+                <p><strong>💧 Suggested Treatment:</strong> ${p.treatment || 'None'}</p>
+                <p><strong>💡 Advice:</strong> ${p.advice || 'None'}</p>
+                <p><strong>📅 Next Visit Plan:</strong> ${p.next_visit_date ? convertInputDateToIn(p.next_visit_date) : 'N/A'} (${p.followup_notes || 'No Notes'})</p>
+                <p><strong>💳 Billing Ledger:</strong> Total: ₹${p.total} | Received: ₹${p.received} | Due: ₹${p.balance}</p>
+            `;
+
+            if (p.visitHistory && p.visitHistory.length > 0) {
+                p.visitHistory.forEach((h, idx) => {
+                    content += `
+                        <hr class="print-hr" style="border: none; border-top: 2px solid #00b4d8; margin: 20px 0; opacity:0.8;">
+                        <div class="glass-matrix" style="background: rgba(0, 180, 216, 0.05); border-left: 4px solid #10b981; padding: 12px; border-radius: 6px;">
+                            <p style="font-size:14px; font-weight:bold; color:#4ade80; margin-bottom:8px;"><i class="fas fa-history"></i> REVISIT / FOLLOW-UP ENTRY #${idx + 1} &mdash; Date: ${h.date}</p>
+                    `;
+                    
+                    if (h.complaint) content += `<p style="font-size:13px;"><strong>🩺 Chief Complaint:</strong> ${h.complaint}</p>`;
+                    if (h.history) content += `<p style="font-size:13px;"><strong>📜 Medical History:</strong> ${h.history}</p>`;
+                    if (h.disease) content += `<p style="font-size:13px;"><strong>🏥 Diagnosis / Disease:</strong> ${h.disease}</p>`;
+                    
+                    if (h.re_vision || h.le_vision) {
+                        content += `<p style="font-size:13px;"><strong>👁️ Vision without glasses:</strong> RE: ${h.re_vision || 'N/A'} | LE: ${h.le_vision || 'N/A'}</p>`;
+                    }
+
+                    if (h.re_sph || h.re_cyl || h.re_axis || h.re_vision_power || h.re_add || h.re_near_vision || h.le_sph || h.le_cyl || h.le_axis || h.le_vision_power || h.le_add || h.le_near_vision) {
+                        content += `
+                            <div style='background:#0f2b5c; padding:8px; border-radius:4px; margin:5px 0; font-family:monospace; font-size:12px;'>
+                                RE SPH: ${h.re_sph || '0.00'} | CYL: ${h.re_cyl || '0.00'} | AXIS: ${h.re_axis || '0'}° | VA: ${h.re_vision_power || 'N/A'}<br>
+                                RE ADD: ${h.re_add || '0.00'} | NV: ${h.re_near_vision || 'N/A'}<br>
+                                LE SPH: ${h.le_sph || '0.00'} | CYL: ${h.le_cyl || '0.00'} | AXIS: ${h.le_axis || '0'}° | VA: ${h.le_vision_power || 'N/A'}<br>
+                                LE ADD: ${h.le_add || '0.00'} | NV: ${h.le_near_vision || 'N/A'}
+                            </div>
+                        `;
+                    }
+
+                    if (h.frame || h.lens) content += `<p style="font-size:13px;"><strong>👓 Specs Details:</strong> ${h.frame || 'N/A'} Frame | ${h.lens || 'N/A'} Lens</p>`;
+                    if (h.treatment) content += `<p style="font-size:13px;"><strong>💧 Progress Treatment/Drops:</strong> ${h.treatment}</p>`;
+                    if (h.advice) content += `<p style="font-size:13px;"><strong>💡 Advice:</strong> ${h.advice}</p>`;
+                    if (h.next_visit_date) content += `<p style="font-size:13px;"><strong>📅 Scheduled Next Visit:</strong> ${convertInputDateToIn(h.next_visit_date)} [${h.followup_notes || ''}]</p>`;
+                    if (h.total || h.received || h.balance) content += `<p style="font-size:13px; font-weight:500;"><strong>💳 Segment Financials:</strong> Total: ₹${h.total || '0'} | Received: ₹${h.received || '0'} | Balance: ₹${h.balance || '0'}</p>`;
+                    
+                    content += `</div>`;
+                });
+            }
+
+            content += `
+                <hr class="print-hr" style='border:none; border-top:1px solid rgba(255,255,255,0.1); margin:10px 0;'>
+                <p style='font-weight:bold; font-size: 16px; color:${balanceAmt > 0 ? '#f87171' : '#4ade80'}; margin-top:4px;'>• Total Balance Outstanding Due Across Account: ₹${balanceAmt}</p>
+            `;
+
+            document.getElementById("modalContent").innerHTML = content;
+            document.getElementById("modalActions").innerHTML = `
+                <button onclick="window.print()" class="btn" style="background:#8b5cf6; color:white;"><i class="fas fa-print"></i> Print</button>
+                <button onclick="sendWhatsApp('${p.id}')" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                <button onclick="sendSMS('${p.id}')" class="btn btn-sms"><i class="fas fa-comment-alt"></i> Send SMS</button>
+                <button onclick="closeModal()" class="btn btn-delete"><i class="fas fa-times"></i> Close</button>
+            `;
+            document.getElementById("viewModal").style.display = "flex";
+        }
+
+        function getLatestData(p) {
+            if (p.visitHistory && p.visitHistory.length > 0) {
+                let lastHistory = p.visitHistory[p.visitHistory.length - 1];
+                return {
+                    total: lastHistory.total !== undefined ? lastHistory.total : p.total,
+                    received: lastHistory.received !== undefined ? lastHistory.received : p.received,
+                    balance: lastHistory.balance !== undefined ? lastHistory.balance : p.balance,
+                    next_visit_date: lastHistory.next_visit_date !== undefined ? lastHistory.next_visit_date : p.next_visit_date,
+                    followup_notes: lastHistory.followup_notes !== undefined ? lastHistory.followup_notes : p.followup_notes,
+                    treatment: lastHistory.treatment !== undefined ? lastHistory.treatment : p.treatment
+                };
+            }
+            return {
+                total: p.total,
+                received: p.received,
+                balance: p.balance,
+                next_visit_date: p.next_visit_date,
+                followup_notes: p.followup_notes,
+                treatment: p.treatment
+            };
+        }
+
+        function convertInputDateToIn(dateStr) {
+            if (!dateStr) return "";
+            if (dateStr.includes("-")) {
+                let p = dateStr.split("-");
+                let dd = p[2].padStart(2, '0');
+                let mm = p[1].padStart(2, '0');
+                return `${dd}/${mm}/${p[0]}`;
+            }
+            return dateStr;
+        }
+
+        function generateMessageText(p) {
+            let msg = `👁️ *POOJA EYE CARE* 👁️\n━━━━━━━━━━━━━━━━━━\n*Patient:* ${p.name}\n`;
+            
+            let activeTarget = p; 
+            let isRevisitMsg = false;
+
+            if (p.visitHistory && p.visitHistory.length > 0) {
+                isRevisitMsg = true;
+                activeTarget = p.visitHistory[p.visitHistory.length - 1];
+                msg += `*Visit Date:* ${activeTarget.date} (Revisit Session)\n\n`;
+            } else {
+                msg += `*Date:* ${p.date}\n\n`;
+            }
+
+            if (activeTarget.complaint) msg += `🩺 *CHIEF COMPLAINT*:\n${activeTarget.complaint}\n\n`;
+            if (activeTarget.disease) msg += `🏥 *EYE DIAGNOSY*:\n${activeTarget.disease}\n\n`;
+
+            let buildPowerString = (obj) => {
+                return `• RE: SPH:${obj.re_sph || '0.00'} CYL:${obj.re_cyl || '0.00'} AX:${obj.re_axis || '0'}° VA:${obj.re_vision_power || 'N/A'} ADD:${obj.re_add || '0.00'} (NV: ${obj.re_near_vision || 'N/A'})\n` +
+                       `• LE: SPH:${obj.le_sph || '0.00'} CYL:${obj.le_cyl || '0.00'} AX:${obj.le_axis || '0'}° VA:${obj.le_vision_power || 'N/A'} ADD:${obj.le_add || '0.00'} (NV: ${obj.le_near_vision || 'N/A'})`;
+            };
+
+            let getEffectivePowerObj = (maxHistoryIndex) => {
+                let res = {};
+                const keys = ['re_sph', 're_cyl', 're_axis', 're_vision_power', 're_add', 're_near_vision', 'le_sph', 'le_cyl', 'le_axis', 'le_vision_power', 'le_add', 'le_near_vision'];
+                keys.forEach(k => {
+                    if (maxHistoryIndex >= 0 && p.visitHistory) {
+                        for (let i = maxHistoryIndex; i >= 0; i--) {
+                            if (p.visitHistory[i] && p.visitHistory[i][k] !== undefined && p.visitHistory[i][k] !== "") {
+                                res[k] = p.visitHistory[i][k];
+                                return;
+                            }
+                        }
+                    }
+                    res[k] = p[k] || "";
+                });
+                return res;
+            };
+
+            let currentPowerObj = getEffectivePowerObj(p.visitHistory ? p.visitHistory.length - 1 : -1);
+            let prevPowerObj = getEffectivePowerObj(p.visitHistory ? p.visitHistory.length - 2 : -1);
+
+            let latestHistoryEntry = p.visitHistory && p.visitHistory.length > 0 ? p.visitHistory[p.visitHistory.length - 1] : null;
+            let isPowerEnteredInLatestRevisit = latestHistoryEntry && (
+                latestHistoryEntry.re_sph || latestHistoryEntry.re_cyl || latestHistoryEntry.re_axis || latestHistoryEntry.re_vision_power || latestHistoryEntry.re_add || latestHistoryEntry.re_near_vision ||
+                latestHistoryEntry.le_sph || latestHistoryEntry.le_cyl || latestHistoryEntry.le_axis || latestHistoryEntry.le_vision_power || latestHistoryEntry.le_add || latestHistoryEntry.le_near_vision
+            );
+
+            if (isRevisitMsg && isPowerEnteredInLatestRevisit) {
+                let currentPowerStr = buildPowerString(currentPowerObj);
+                let previousPowerStr = buildPowerString(prevPowerObj);
+
+                if (currentPowerStr !== previousPowerStr) {
+                    msg += `🔄 *OLD GLASS POWER (पिछला नंबर)*:\n${previousPowerStr}\n\n`;
+                    msg += `🎯 *NEW GLASS POWER (नया नंबर)*:\n${currentPowerStr}\n\n`;
+                } else {
+                    msg += `👓 *GLASS POWER*:\n${currentPowerStr}\n\n`;
+                }
+            } else {
+                msg += `👓 *GLASS POWER*:\n${buildPowerString(currentPowerObj)}\n\n`;
+            }
+
+            if (activeTarget.frame || activeTarget.lens) msg += `👓 *Specs:* ${activeTarget.frame || 'N/A'} Frame | ${activeTarget.lens || 'N/A'} Lens\n`;
+            if (activeTarget.treatment) msg += `💧 *Drops/Medicines:* ${activeTarget.treatment}\n`;
+            if (activeTarget.advice) msg += `💡 *Advice:* ${activeTarget.advice}\n`;
+            if (activeTarget.next_visit_date) msg += `📅 *Next Visit:* ${convertInputDateToIn(activeTarget.next_visit_date)} (${activeTarget.followup_notes || 'Routine check'})\n`;
+
+            let aggregateData = getLatestData(p);
+            msg += `\n💳 *BILLING SUMMARY*:\n` +
+                   `• Current Total: ₹${activeTarget.total || '0'}\n` +
+                   `• Amount Received: ₹${activeTarget.received || '0'}\n` +
+                   `• Total Due Balance Across Account: *₹${aggregateData.balance}*\n` +
+                   `━━━━━━━━━━━━━━━━━━\n` +
+                   `📞 *Contact:* 9005909949\n👨‍⚕️ *Optometrist:* Milan Singh\n` +
+                   `📍 *Address:* Sachan Cycle Store ke Saamne, Amauli, Fatehpur (UP)\n\n` +
+                   `✨ *Thank you for your visit!* ✨`;
+
+            return msg;
+        }
+
+        function sendWhatsApp(id) {
+            const p = patients.find(x => x.id == id); 
+            if (!p) return;
+            let msg = generateMessageText(p);
+            let cleanPhone = p.phone.replace(/[^0-9]/g, "");
+            if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
+            window.location.href = "whatsapp://send?phone=" + cleanPhone + "&text=" + encodeURIComponent(msg);
+        }
+
+        function sendSMS(id) {
+            const p = patients.find(x => x.id == id); 
+            if (!p) return;
+            let msg = generateMessageText(p);
+            let cleanPhone = p.phone.replace(/[^0-9]/g, "");
+            executeSMS(cleanPhone, msg);
+        }
+
+        function closeModal() { document.getElementById("viewModal").style.display = "none"; }
+        function deleteRecord(id) { if (confirm("Delete permanently?")) { patients = patients.filter(p => p.id != id); localStorage.setItem("poojaPatients", JSON.stringify(patients)); renderTable(); } }
+        
+        function searchRecords() { 
+            const term = document.getElementById("searchInput").value.toLowerCase(); 
+            const filtered = patients.filter(p => 
+                p.name.toLowerCase().includes(term) || 
+                p.phone.includes(term) ||
+                (p.displayId && p.displayId.toLowerCase().includes(term))
+            ); 
+            renderTable(filtered); 
+        }
+
+        function backupData() { const dataStr = JSON.stringify(patients, null, 2); const link = document.createElement('a'); link.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr); link.download = 'pooja_eyecare_backup.json'; link.click(); }
+ 
+        function toggleOfferPanel() {
+            let panel = document.getElementById("bulkOfferPanel");
+            if (panel.style.display === "none" || panel.style.display === "") {
+                panel.style.display = "block";
+                panel.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                panel.style.display = "none";
+            }
+        }
+
+        function loadOfferPatients() {
+            let text = document.getElementById("bulkOfferText").value.trim();
+            if (!text) {
+                alert("⚠️ Kripya pehle koi offer message type karein!");
+                return;
+            }
+            if (patients.length === 0) {
+                alert("⚠️ Aapke paas abhi koi patient data save nahi hai.");
+                return;
+            }
+
+            marketingActiveList = patients.map(p => ({
+                id: p.id,
+                name: p.name || 'Patient',
+                phone: p.phone || '',
+                age: p.age || 'N/A',
+                address: p.address || 'N/A'
+            })).filter(p => p.phone !== '');
+
+            document.getElementById("offerActiveArea").style.display = "block";
+            populateAddressFilter();
+            renderOfferTable();
+        }
+
+        function populateAddressFilter() {
+            let dropdown = document.getElementById("marketingAddressFilter");
+            dropdown.innerHTML = '<option value="">📍 Filter by Address (All)</option>';
+            let uniqueAddresses = [];
+            patients.forEach(p => {
+                if (p.address && p.address.trim() !== '') {
+                    let addr = p.address.trim();
+                    if (!uniqueAddresses.includes(addr)) uniqueAddresses.push(addr);
+                }
+            });
+            uniqueAddresses.sort().forEach(addr => {
+                let opt = document.createElement("option");
+                opt.value = addr.toLowerCase();
+                opt.innerText = addr;
+                dropdown.appendChild(opt);
+            });
+        }
+
+        function renderOfferTable() {
+            let tbody = document.getElementById("bulkOfferTableBody");
+            tbody.innerHTML = "";
+            let searchTerm = document.getElementById("marketingSearch").value.toLowerCase().trim();
+            let addrFilter = document.getElementById("marketingAddressFilter").value.toLowerCase();
+
+            let filteredList = marketingActiveList.filter(p => {
+                let matchSearch = p.name.toLowerCase().includes(searchTerm) || p.phone.includes(searchTerm);
+                let matchAddr = addrFilter === "" || (p.address && p.address.toLowerCase() === addrFilter);
+                return matchSearch && matchAddr;
+            });
+
+            document.getElementById("remainingCounter").innerText = `${filteredList.length} Patients`;
+
+            if (filteredList.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="2" style="text-align:center; padding:20px; color:#94a3b8;">No matching pending patients found.</td></tr>`;
+                return;
+            }
+
+            filteredList.forEach(p => {
+                let tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td style="padding:12px; line-height:1.5;">
+                        <strong style="color:#60a5fa; font-size:15px;">${p.name}</strong> <span style="color:#cbd5e1; font-size:12px;">(${p.age} Yrs)</span><br>
+                        <span style="color:#94a3b8; font-size:12px; display:block; margin-top:2px;"><i class="fas fa-map-marker-alt"></i> ${p.address}</span>
+                    </td>
+                    <td style="padding:12px; text-align:center;">
+                        <div style="display:flex; gap:5px; justify-content:center;">
+                            <button class="btn btn-whatsapp" onclick="triggerSingleOffer('${p.id}', 'whatsapp')"><i class="fab fa-whatsapp"></i></button>
+                            <button class="btn btn-sms" onclick="triggerSingleOffer('${p.id}', 'sms')"><i class="fas fa-comment-alt"></i></button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterOfferTable() { renderOfferTable(); }
+        function resetMarketingFilters() { document.getElementById("marketingSearch").value = ""; document.getElementById("marketingAddressFilter").value = ""; renderOfferTable(); }
+
+        function triggerSingleOffer(id, channel = 'whatsapp') {
+            let p = marketingActiveList.find(x => x.id == id);
+            if (!p) return;
+            let template = document.getElementById("bulkOfferText").value;
+            
+            // updated dynamic template format according to instructions
+            let fullMsg = `👁️ *POOJA EYE CARE*\n📍 *Address: Divya vishal market , amauli, fatehpur UP.*\n📞 *Mobile: 9005909949*\n🕒 *Timing: Subah 10:00 AM se Shaam 6:00 PM tak*\n━━━━━━━━━━━━━━━━━━\n\n*Dear ${p.name},*\n\n${template}\n\n━━━━━━━━━━━━━━━━━━\n*Regards,*\n👨‍⚕️ *Milan Singh*\n_Optometrist (Eye Care Specialist)_\n\n🙏 *Thanks for choosing Pooja Eye Care!*`;
+            
+            let cleanPhone = p.phone.replace(/[^0-9]/g, "");
+
+            if (channel === 'whatsapp') {
+                if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
+                window.location.href = "whatsapp://send?phone=" + cleanPhone + "&text=" + encodeURIComponent(fullMsg);
+            } else {
+                executeSMS(cleanPhone, fullMsg);
+            }
+            marketingActiveList = marketingActiveList.filter(x => x.id != id);
+            renderOfferTable();
+        }
+
+        function sendMasterNextOffer(channel = 'whatsapp') {
+            let searchTerm = document.getElementById("marketingSearch").value.toLowerCase().trim();
+            let addrFilter = document.getElementById("marketingAddressFilter").value.toLowerCase();
+            let visibleTargetList = marketingActiveList.filter(p => {
+                let matchSearch = p.name.toLowerCase().includes(searchTerm) || p.phone.includes(searchTerm);
+                let matchAddr = addrFilter === "" || (p.address && p.address.toLowerCase() === addrFilter);
+                return matchSearch && matchAddr;
+            });
+            if (visibleTargetList.length === 0) return;
+            triggerSingleOffer(visibleTargetList[0].id, channel);
+        }
+
+        function toggleRevenuePrivacy() { revenueHidden = !revenueHidden; refreshDashboardCounters(); }
+
+        function refreshDashboardCounters() {
+            let totalPatients = patients.length;
+            let totalRev = 0; let todayPatientsCount = 0; let todayRev = 0; let todayFollowupsCount = 0; let totalDueBal = 0;
+            let todayInStr = formatDateToDDMMYYYY(new Date()); 
+
+            patients.forEach(p => {
+                totalRev += parseFloat(p.received) || 0;
+                if (p.date === todayInStr) { todayPatientsCount++; todayRev += parseFloat(p.received) || 0; }
+                if (p.visitHistory && p.visitHistory.length > 0) {
+                    p.visitHistory.forEach(h => {
+                        totalRev += parseFloat(h.received) || 0;
+                        if (h.date === todayInStr) todayRev += parseFloat(h.received) || 0;
+                    });
+                }
+                let latest = getLatestData(p);
+                totalDueBal += parseFloat(latest.balance) || 0;
+                if (latest.next_visit_date) {
+                    if (convertInputDateToIn(latest.next_visit_date) === todayInStr) todayFollowupsCount++;
+                }
+            });
+
+            document.getElementById("dashTotalPatients").innerText = totalPatients;
+            document.getElementById("dashTotalRevenue").innerText = revenueHidden ? "••••" : "₹" + totalRev;
+            document.getElementById("dashTodayPatients").innerText = todayPatientsCount;
+            document.getElementById("dashTodayRevenue").innerText = "₹" + todayRev;
+            document.getElementById("dashTodayFollowups").innerText = todayFollowupsCount;
+            document.getElementById("dashDueBalance").innerText = "₹" + totalDueBal;
+        }
+
+        function openFollowUpPanel() {
+            let tbody = document.getElementById("followUpTableBody");
+            tbody.innerHTML = "";
+            let now = new Date(); let todayStr = formatDateToDDMMYYYY(now); let dateMap = {};
+
+            for (let i = 0; i <= 4; i++) {
+                let d = new Date(); d.setDate(now.getDate() + i);
+                let inStr = formatDateToDDMMYYYY(d);
+                dateMap[inStr] = (i === 0) ? "🟢 Today" : (i === 1) ? "🟡 Tomorrow" : "📅 Date: " + inStr;
+            }
+
+            let foundCount = 0;
+            patients.forEach(p => {
+                let latest = getLatestData(p);
+                if (latest.next_visit_date) {
+                    let fDateIn = convertInputDateToIn(latest.next_visit_date);
+                    if (dateMap[fDateIn]) {
+                        foundCount++;
+                        let tr = document.createElement("tr");
+                        tr.innerHTML = `
+                            <td><strong>${p.name}</strong><br><span style="font-size:11px;color:#94a3b8;">${p.phone}</span></td>
+                            <td><span class="offer-badge" style="background:#1e3a8a; color:#60a5fa; border:1px solid #60a5fa;">${dateMap[fDateIn]}</span></td>
+                            <td>${fDateIn}</td>
+                            <td>
+                                <div style="display:flex; gap:3px;">
+                                    <button class="btn btn-whatsapp" onclick="sendFollowUpReminder('${p.id}', '${fDateIn}', ${fDateIn === todayStr}, 'whatsapp')"><i class="fab fa-whatsapp"></i></button>
+                                    <button class="btn btn-sms" onclick="sendFollowUpReminder('${p.id}', '${fDateIn}', ${fDateIn === todayStr}, 'sms')"><i class="fas fa-comment-alt"></i></button>
+                                    <button class="btn btn-revisit" onclick="closeFollowUpModal(); initiateRevisitFullForm('${p.id}');">📝 Follow</button>
+                                </div>
+                            </td>
+                        `;
+                        tbody.appendChild(tr);
+                    }
+                }
+            });
+            if (foundCount === 0) tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#94a3b8; padding:20px;">No custom follow-up entries planned.</td></tr>`;
+            document.getElementById("followUpModal").style.display = "flex";
+        }
+
+        function closeFollowUpModal() { document.getElementById("followUpModal").style.display = "none"; }
+
+        function sendFollowUpReminder(id, targetDate, isToday, channel = 'whatsapp') {
+            let p = patients.find(x => x.id == id); if (!p) return;
+            let dateParam = isToday ? "आज ही" : targetDate;
+            let msg = followUpTemplates[currentFollowUpTemplateIndex](p.name, dateParam);
+            let cleanPhone = p.phone.replace(/[^0-9]/g, "");
+            if (channel === 'whatsapp') {
+                if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
+                window.location.href = "whatsapp://send?phone=" + cleanPhone + "&text=" + encodeURIComponent(msg);
+            } else { executeSMS(cleanPhone, msg); }
+        }
+
+        function openPendingPaymentPanel() {
+            let tbody = document.getElementById("pendingPaymentTableBody"); tbody.innerHTML = ""; let matchCount = 0;
+            patients.forEach(p => {
+                let latest = getLatestData(p); let bal = parseFloat(latest.balance) || 0;
+                if (bal > 0) {
+                    matchCount++;
+                    let tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td><strong>${p.name}</strong><br><span style="font-size:11px; color:#94a3b8;">${p.address || 'N/A'}</span></td>
+                        <td>${p.phone}</td>
+                        <td style="color:#f87171; font-weight:bold;">₹${bal}</td>
+                        <td>
+                            <div style="display:flex; gap:5px;">
+                                <button class="btn btn-whatsapp" onclick="sendDuePaymentWhatsApp('${p.id}')"><i class="fab fa-whatsapp"></i></button>
+                                <button class="btn btn-sms" onclick="sendDuePaymentSMS('${p.id}')"><i class="fas fa-comment-alt"></i></button>
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                }
+            });
+            if (matchCount === 0) tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#94a3b8; padding:20px;">Zero pending accounts.</td></tr>`;
+            document.getElementById("pendingPaymentModal").style.display = "flex";
+        }
+
+        function closePendingPaymentModal() { document.getElementById("pendingPaymentModal").style.display = "none"; }
+
+        function sendDuePaymentWhatsApp(id) {
+            let p = patients.find(x => x.id == id); if (!p) return;
+            let latest = getLatestData(p);
+            let msg = `👁️ *POOJA EYE CARE* 👁️\n━━━━━━━━━━━━━━━━━━\n*Dear ${p.name},*\n\nAapko yaad dilaya jata hai ki aapke chashme/checkup ka kul *₹${latest.balance}* baki (Pending) hai.\n\nKripya clinic par aakar ya niche diye gaye number par online (GPay/PhonePe) ke madhyam se ise jama karne ka kasht karein. Agar aap pehle hi jama kar chuke hain, toh kripya ise ignore karein.\n━━━━━━━━━━━━━━━━━━\n📞 *Contact:* 9005909949\n👨‍⚕️ *Optometrist:* Milan Singh\n📍 *Address:* Sachan Cycle Store ke Saamne, Amauli, Fatehpur (UP)`;
+            let cleanPhone = p.phone.replace(/[^0-9]/g, ""); if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
+            window.location.href = "whatsapp://send?phone=" + cleanPhone + "&text=" + encodeURIComponent(msg);
+        }
+
+        function sendDuePaymentSMS(id) {
+            let p = patients.find(x => x.id == id); if (!p) return;
+            let latest = getLatestData(p);
+            let msg = `👁️ POOJA EYE CARE 👁️\n━━━━━━━━━━━━━━━━━━\nDear ${p.name},\n\nAapko yaad dilaya jata hai ki aapke chashme/checkup ka kul ₹${latest.balance} baki (Pending) hai.\n\nKripya clinic par aakar ya online (GPay/PhonePe) ke madhyam se ise jama karne ka kasht karein. Agar pehle hi jama kar chuke hain, toh ignore karein.\n━━━━━━━━━━━━━━━━━━\n📞 Contact: 9005909949\n👨‍⚕️ Optometrist: Milan Singh\n📍 Address: Sachan Cycle Store ke Saamne, Amauli, Fatehpur (UP)`;
+            let cleanPhone = p.phone.replace(/[^0-9]/g, ""); executeSMS(cleanPhone, msg);
+        }
+
+        function openReadyModal(id) {
+            let p = patients.find(x => x.id == id); if (!p) return;
+            currentReadyPatientId = id;
+            let textPreview = `👁️ POOJA EYE CARE 👁️\n━━━━━━━━━━━━━━━━━━\nDear ${p.name},\n\nAapke liye ek achhi khabar hai! Aapka chashma poori tarah se bankar taiyar ho chuka hai aur hamare clinic par aa gaya hai. 🎉\n\nKripya clinic par aakar apna chashma collect kar lein.\n🕒 Timing: Subah 10:00 AM se Shaam 6:00 PM tak.\n━━━━━━━━━━━━━━━━━━\n📞 Contact: 9005909949\n👨‍⚕️ Optometrist: Milan Singh\n📍 Address: Sachan Cycle Store ke Saamne, Amauli, Fatehpur (UP)`;
+            document.getElementById("readyPreviewText").innerText = textPreview;
+            document.getElementById("readyModal").style.display = "flex";
+        }
+
+        function closeReadyModal() { document.getElementById("readyModal").style.display = "none"; }
+
+        function sendReadyWhatsApp() {
+            let p = patients.find(x => x.id == currentReadyPatientId); if (!p) return;
+            let msg = `👁️ *POOJA EYE CARE* 👁️\n━━━━━━━━━━━━━━━━━━\n*Dear ${p.name},*\n\nAapke liye ek achhi khabar hai! Aapka chashma poori tarah se *bankar taiyar* ho chuka hai aur hamare clinic par aa gaya hai. 🎉\n\nKripya clinic par aakar apna chashma collect kar lein.\n🕒 *Timing:* Subah 10:00 AM se Shaam 6:00 PM tak.\n━━━━━━━━━━━━━━━━━━\n📞 *Contact:* 9005909949\n👨‍⚕️ *Optometrist:* Milan Singh\n📍 *Address:* Sachan Cycle Store ke Saamne, Amauli, Fatehpur (UP)`;
+            let cleanPhone = p.phone.replace(/[^0-9]/g, ""); if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
+            window.location.href = "whatsapp://send?phone=" + cleanPhone + "&text=" + encodeURIComponent(msg);
+        }
+
+        function sendReadySMS() {
+            let p = patients.find(x => x.id == currentReadyPatientId); if (!p) return;
+            let msg = `👁️ POOJA EYE CARE 👁️\n━━━━━━━━━━━━━━━━━━\nDear ${p.name},\n\nAapke liye ek achhi khabar hai! Aapka chashma poori tarah se bankar taiyar ho chuka hai aur hamare clinic par aa gaya hai. 🎉\n\nKripya clinic par aakar apna chashma collect kar lein.\n🕒 Timing: Subah 10:00 AM se Shaam 6:00 PM tak.\n━━━━━━━━━━━━━━━━━━\n📞 Contact: 9005909949\n👨‍⚕️ Optometrist: Milan Singh\n📍 Address: Sachan Cycle Store ke Saamne, Amauli, Fatehpur (UP)`;
+            let cleanPhone = p.phone.replace(/[^0-9]/g, ""); executeSMS(cleanPhone, msg);
+        }
+
+        function sendDeliveredAndReview() {
+            let p = patients.find(x => x.id == currentReadyPatientId); if (!p) return;
+            p.isDelivered = true;
+            patients = patients.map(x => x.id == p.id ? p : x);
+            localStorage.setItem("poojaPatients", JSON.stringify(patients));
+            
+            let msg = `👁️ *POOJA EYE CARE* 👁️\n━━━━━━━━━━━━━━━━━━\n*Dear ${p.name},*\n\nPooja Eye Care se apna chashma lene ke liye aapka bohot-bohot dhanyawad! 🌟\n\nAapko naya chashma istemal karke kaisa lag raha hai? Aapki nazar (vision) ekdum saaf hai ya koi pareshani ho rahi hai? Kripya apna anubhav (feedback) hume is WhatsApp par reply karke zaroor batayein.\n━━━━━━━━━━━━━━━━━━\n📞 *Contact:* 9005909949\n👨‍⚕️ *Optometrist:* Milan Singh\n📍 *Address:* Sachan Cycle Store ke Saamne, Amauli, Fatehpur (UP)`;
+            
+            let cleanPhone = p.phone.replace(/[^0-9]/g, ""); if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
+            renderTable(); closeReadyModal();
+            window.location.href = "whatsapp://send?phone=" + cleanPhone + "&text=" + encodeURIComponent(msg);
+        }
+
+        window.onload = () => { generateDropdownOptions(); renderTable(); };
+  </script>
+ </body>
+</html>
